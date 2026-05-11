@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother’s Day, Mom</title>
+  <style>
+    :root {
+      --cream: #fff8f1;
+      --blush: #ffd7e3;
+      --pink: #ff8ab0;
+      --rose: #db4d77;
+      --deep-rose: #9d3155;
+      --lavender: #eadcff;
+      --butter: #fff0b8;
+      --text: #543142;
+      --white: #ffffff;
+      --shadow: rgba(157, 49, 85, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 215, 227, 0.95), transparent 28%),
+        radial-gradient(circle at 88% 16%, rgba(234, 220, 255, 0.95), transparent 26%),
+        radial-gradient(circle at 50% 95%, rgba(255, 240, 184, 0.75), transparent 30%),
+        linear-gradient(135deg, var(--cream), #fff0f7);
+      overflow-x: hidden;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10%;
+      color: rgba(255, 138, 176, 0.42);
+      animation: floatUp 9s linear infinite;
+      font-size: 1.5rem;
+    }
+
+    .heart:nth-child(1) { left: 7%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 22%; animation-delay: 1.5s; font-size: 2.1rem; }
+    .heart:nth-child(3) { left: 39%; animation-delay: 3s; }
+    .heart:nth-child(4) { left: 64%; animation-delay: 0.7s; font-size: 1.9rem; }
+    .heart:nth-child(5) { left: 81%; animation-delay: 2.6s; }
+    .heart:nth-child(6) { left: 53%; animation-delay: 5.1s; font-size: 2.3rem; }
+    .heart:nth-child(7) { left: 91%; animation-delay: 6.3s; font-size: 1.4rem; }
+
+    @keyframes floatUp {
+      0% { transform: translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      100% { bottom: 112%; transform: translateX(48px) rotate(20deg); opacity: 0; }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 980px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 34px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-card {
+      width: 100%;
+      min-height: 690px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 38px;
+      box-shadow: 0 26px 80px var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px 24px 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--deep-rose);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .progress-label {
+      color: rgba(84, 49, 66, 0.7);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin: 16px 24px 0;
+      background: rgba(255, 215, 227, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 16.66%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink), var(--rose));
+      border-radius: inherit;
+      transition: width 0.45s ease;
+    }
+
+    .screen {
+      display: none;
+      min-height: 590px;
+      padding: 44px clamp(20px, 5vw, 58px) 40px;
+      text-align: center;
+      animation: fadeIn 0.55s ease both;
+      overflow: visible;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .scene-icon {
+      font-size: clamp(4rem, 13vw, 8rem);
+      margin-bottom: 20px;
+      filter: drop-shadow(0 12px 18px rgba(217, 77, 119, 0.18));
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 7vw, 5.4rem);
+      line-height: 0.96;
+      color: var(--deep-rose);
+      text-shadow: 0 6px 0 rgba(255, 215, 227, 0.82);
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      color: var(--deep-rose);
+      line-height: 1.05;
+      margin-bottom: 18px;
+      max-width: 780px;
+    }
+
+    .story-text {
+      font-size: clamp(1.08rem, 2.8vw, 1.45rem);
+      line-height: 1.75;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .small-note {
+      font-family: Arial, sans-serif;
+      color: rgba(84, 49, 66, 0.72);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      font-weight: 850;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      color: white;
+      box-shadow: 0 14px 30px rgba(217, 77, 119, 0.32);
+    }
+
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--deep-rose);
+      box-shadow: inset 0 0 0 2px rgba(255, 138, 176, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .primary-btn:hover {
+      box-shadow: 0 18px 36px rgba(217, 77, 119, 0.42);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      width: min(100%, 760px);
+      margin: 8px auto 24px;
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px solid rgba(255, 215, 227, 0.85);
+      border-radius: 26px;
+      padding: 24px 18px;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(157, 49, 85, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+    }
+
+    .choice-card:hover,
+    .choice-card.selected {
+      transform: translateY(-6px);
+      border-color: var(--pink);
+      box-shadow: 0 18px 38px rgba(157, 49, 85, 0.2);
+    }
+
+    .choice-card .emoji {
+      font-size: 2.3rem;
+      margin-bottom: 9px;
+    }
+
+    .choice-card h3 {
+      color: var(--deep-rose);
+      font-family: Arial, sans-serif;
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .choice-card p {
+      font-family: Arial, sans-serif;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .polaroid-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 12px 0 26px;
+    }
+
+    .polaroid {
+      width: 170px;
+      min-height: 190px;
+      background: white;
+      border-radius: 12px;
+      padding: 14px 14px 20px;
+      box-shadow: 0 16px 32px rgba(84, 49, 66, 0.16);
+      transform: rotate(-3deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .polaroid:nth-child(2) { transform: rotate(3deg); }
+    .polaroid:nth-child(3) { transform: rotate(-1deg); }
+
+    .polaroid .photo {
+      width: 100%;
+      height: 118px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blush), var(--lavender));
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+      margin-bottom: 13px;
+    }
+
+    .polaroid span {
+      font-family: Arial, sans-serif;
+      color: var(--deep-rose);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .envelope-stage {
+      width: min(100%, 760px);
+      min-height: 650px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      margin-top: 10px;
+      padding-bottom: 38px;
+    }
+
+    .envelope-instructions {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      font-family: Arial, sans-serif;
+      color: rgba(84, 49, 66, 0.74);
+      font-weight: 700;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(86vw, 430px);
+      height: 260px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+      margin-top: 50px;
+    }
+
+    .envelope:hover {
+      transform: translateY(-7px) rotate(-1deg);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: #ffc3d5;
+      border-radius: 18px;
+      box-shadow: 0 24px 44px rgba(157, 49, 85, 0.25);
+      overflow: hidden;
+    }
+
+    .env-back::before,
+    .env-back::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .env-back::before {
+      left: 0;
+      border-width: 130px 215px 0 0;
+      border-color: #ffacc5 transparent transparent transparent;
+    }
+
+    .env-back::after {
+      right: 0;
+      border-width: 130px 0 0 215px;
+      border-color: #ff9fbd transparent transparent transparent;
+    }
+
+    .env-front {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 160px;
+      background: linear-gradient(135deg, #ffb4ca, #ff8fb1);
+      border-radius: 0 0 18px 18px;
+      clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+      z-index: 4;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #ffd2df, #ff9fbd);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.9s cubic-bezier(.2,.75,.2,1), z-index 0.2s ease;
+      z-index: 5;
+      border-radius: 18px 18px 0 0;
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 112px;
+      transform: translateX(-50%);
+      z-index: 7;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 2rem;
+      box-shadow: 0 12px 22px rgba(157, 49, 85, 0.24);
+      transition: opacity 0.25s ease, transform 0.45s ease;
+    }
+
+    .letter-paper {
+      position: absolute;
+      left: 50%;
+      bottom: 38px;
+      width: min(88vw, 520px);
+      max-height: 0;
+      overflow: hidden;
+      transform: translateX(-50%) translateY(54px) scale(0.82);
+      opacity: 0;
+      background: #fffdf9;
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(84, 49, 66, 0.22);
+      padding: 0 28px;
+      text-align: left;
+      z-index: 3;
+      transition:
+        max-height 1.05s ease 0.3s,
+        opacity 0.55s ease 0.28s,
+        transform 1.05s cubic-bezier(.2,.75,.2,1) 0.3s,
+        padding 0.45s ease 0.28s,
+        z-index 0.2s ease 0.72s;
+    }
+
+    .letter-paper h2 {
+      text-align: center;
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      margin-bottom: 16px;
+    }
+
+    .letter-paper p {
+      font-size: clamp(1rem, 2.5vw, 1.16rem);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .signature {
+      text-align: right;
+      color: var(--deep-rose);
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-top: 18px;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.open .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.25) rotate(35deg);
+    }
+
+    .envelope.open .letter-paper {
+      max-height: 430px;
+      opacity: 1;
+      transform: translateX(-50%) translateY(-190px) scale(1);
+      padding: 30px 28px;
+      z-index: 8;
+      overflow-y: auto;
+    }
+
+    .envelope.open .letter-paper::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .envelope.open .letter-paper::-webkit-scrollbar-thumb {
+      background: rgba(255, 138, 176, 0.65);
+      border-radius: 999px;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+      z-index: 20;
+    }
+
+    .confetti.show {
+      display: block;
+    }
+
+    .confetti span {
+      position: absolute;
+      top: -30px;
+      font-size: 1.4rem;
+      animation: fall 2.9s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(760px) rotate(340deg); opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      main { padding: 16px 10px; align-items: flex-start; }
+      .story-card { min-height: calc(100vh - 32px); border-radius: 28px; }
+      .top-bar { padding: 18px 16px 0; }
+      .progress-track { margin-left: 16px; margin-right: 16px; }
+      .screen { min-height: 620px; padding-top: 34px; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .envelope-stage { min-height: 610px; padding-bottom: 26px; }
+      .envelope { width: min(86vw, 330px); height: 210px; }
+      .env-back::before { border-width: 105px 165px 0 0; }
+      .env-back::after { border-width: 105px 0 0 165px; }
+      .env-front { height: 130px; }
+      .env-flap { height: 120px; }
+      .seal { top: 88px; width: 56px; height: 56px; }
+      .envelope.open .letter-paper {
+        transform: translateX(-50%) translateY(-178px) scale(1);
+        max-height: 350px;
+        overflow-y: auto;
+        padding: 24px 22px;
+      }
+      .letter-paper { width: min(90vw, 380px); }
+      .letter-paper p { line-height: 1.62; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true">
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+    <span class="heart">♥</span>
+    <span class="heart">♡</span>
+  </div>
+
+  <main>
+    <section class="story-card" aria-label="Mother's Day interactive story">
+      <div class="confetti" id="confetti"></div>
+
+      <div class="top-bar">
+        <div class="badge">💗 Mother’s Day Story</div>
+        <div class="progress-label" id="progressLabel">Page 1 of 6</div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <section class="screen active" data-screen="0">
+        <div class="scene-icon">💐</div>
+        <h1>Hi Mom, I made this for you.</h1>
+        <p class="story-text">
+          It is a tiny Mother’s Day story from me to you, because even though I am not there in person, my heart is still right there with you.
+        </p>
+        <div class="button-row">
+          <button class="primary-btn" onclick="nextScreen()">Start the story</button>
+        </div>
+        <p class="small-note">Click through each little page.</p>
+      </section>
+
+      <section class="screen" data-screen="1">
+        <div class="scene-icon">🏡</div>
+        <h2>First, I just want to say...</h2>
+        <p class="story-text">
+          I miss you so much. Some days I really wish I could walk through the door, sit beside you, and feel that comfort that only being with you can give me.
+        </p>
+        <div class="button-row">
+          <button class="secondary-btn" onclick="prevScreen()">Back</button>
+          <button class="primary-btn" onclick="nextScreen()">Keep going</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="2">
+        <div class="scene-icon">🌷</div>
+        <h2>You make everything feel softer.</h2>
+        <p class="story-text">
+          Even from far away, your love still follows me. It shows up when I need strength, when I need patience, and when I need to remember that I am loved.
+        </p>
+        <div class="polaroid-row" aria-hidden="true">
+          <div class="polaroid"><div class="photo">☀️</div><span>Your warmth</span></div>
+          <div class="polaroid"><div class="photo">🍲</div><span>Your care</span></div>
+          <div class="polaroid"><div class="photo">🤍</div><span>Your love</span></div>
+        </div>
+        <div class="button-row">
+          <button class="secondary-btn" onclick="prevScreen()">Back</button>
+          <button class="primary-btn" onclick="nextScreen()">Next page</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="3">
+        <div class="scene-icon">✨</div>
+        <h2>Pick what I would give you first.</h2>
+        <p class="story-text">
+          Since I cannot be there in person today, choose the first little gift I would give you if I could appear right beside you.
+        </p>
+        <div class="choice-grid">
+          <div class="choice-card" onclick="selectGift(this, 'A giant hug, obviously. I would hold you so tight because I miss you that much. 🫂')">
+            <div class="emoji">🫂</div>
+            <h3>A giant hug</h3>
+            <p>The first thing I would give you.</p>
+          </div>
+          <div class="choice-card" onclick="selectGift(this, 'A sweet treat, because you deserve something soft, cute, and made with love. 🍰')">
+            <div class="emoji">🍰</div>
+            <h3>A sweet treat</h3>
+            <p>Something cute and delicious.</p>
+          </div>
+          <div class="choice-card" onclick="selectGift(this, 'A bouquet of flowers, because one flower is not enough for someone as special as you. 💐')">
+            <div class="emoji">💐</div>
+            <h3>Flowers</h3>
+            <p>Every flower for you.</p>
+          </div>
+        </div>
+        <p class="story-text" id="giftResponse" style="min-height: 48px; margin-bottom: 12px;"></p>
+        <div class="button-row">
+          <button class="secondary-btn" onclick="prevScreen()">Back</button>
+          <button class="primary-btn" onclick="nextScreen()">Continue</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="4">
+        <div class="scene-icon">🌙</div>
+        <h2>And if I could be there tonight...</h2>
+        <p class="story-text">
+          I would spend the day with you slowly. No rushing. Just laughing, eating, talking, and making sure you felt as appreciated as you deserve to feel every single day.
+        </p>
+        <p class="story-text">
+          But because I am away, I saved the most important part inside a little envelope.
+        </p>
+        <div class="button-row">
+          <button class="secondary-btn" onclick="prevScreen()">Back</button>
+          <button class="primary-btn" onclick="nextScreen()">Open the envelope</button>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="5">
+        <h2>A letter for you</h2>
+        <p class="story-text">Click the envelope to open it.</p>
+
+        <div class="envelope-stage">
+          <div class="envelope-instructions">Tap the heart seal 💗</div>
+
+          <div class="envelope" id="envelope" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Open Mother's Day letter">
+            <div class="letter-paper">
+              <h2>Dear Mom,</h2>
+              <p>
+                Happy Mother’s Day. I miss you so much, and I really wish I could be there with you today to give you the biggest hug in person.
+              </p>
+              <p>
+                Being away from you makes me realize even more how much comfort, love, and warmth you bring into my life. No matter where I am, you still feel like home to me.
+              </p>
+              <p>
+                Thank you for loving me, supporting me, caring for me, and giving so much of yourself in ways I probably do not say thank you for enough. I carry your love with me every day.
+              </p>
+              <p>
+                I wish I could sit with you, laugh with you, eat with you, and make today feel as special as you are. Until I can see you again in person, please know that I am thinking of you and loving you more than words can explain.
+              </p>
+              <div class="signature">With all my love,<br />Nguyen ♡</div>
+            </div>
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-front"></div>
+            <div class="seal">♥</div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="secondary-btn" onclick="prevScreen()">Back</button>
+          <button class="primary-btn" onclick="restartStory()">Read again</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    let currentScreen = 0;
+    const totalScreens = 6;
+    const screens = document.querySelectorAll(".screen");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const envelope = document.getElementById("envelope");
+    const confetti = document.getElementById("confetti");
+
+    function showScreen(index) {
+      currentScreen = Math.max(0, Math.min(index, totalScreens - 1));
+      screens.forEach((screen, i) => {
+        screen.classList.toggle("active", i === currentScreen);
+      });
+
+      const progress = ((currentScreen + 1) / totalScreens) * 100;
+      progressFill.style.width = progress + "%";
+      progressLabel.textContent = `Page ${currentScreen + 1} of ${totalScreens}`;
+    }
+
+    function nextScreen() {
+      showScreen(currentScreen + 1);
+    }
+
+    function prevScreen() {
+      showScreen(currentScreen - 1);
+    }
+
+    function restartStory() {
+      envelope.classList.remove("open");
+      showScreen(0);
+    }
+
+    function selectGift(card, message) {
+      document.querySelectorAll(".choice-card").forEach(item => item.classList.remove("selected"));
+      card.classList.add("selected");
+      document.getElementById("giftResponse").textContent = message;
+    }
+
+    function openEnvelope() {
+      if (!envelope.classList.contains("open")) {
+        envelope.classList.add("open");
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      confetti.innerHTML = "";
+      confetti.classList.add("show");
+
+      const pieces = ["💗", "🌸", "✨", "💕", "🌷", "💐", "🤍", "💖"];
+
+      for (let i = 0; i < 34; i++) {
+        const piece = document.createElement("span");
+        piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.animationDelay = Math.random() * 0.65 + "s";
+        piece.style.animationDuration = 2.2 + Math.random() * 1.6 + "s";
+        confetti.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        confetti.classList.remove("show");
+      }, 4200);
+    }
+
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openEnvelope();
+      }
+    });
+  </script>
+</body>
+</html>
